@@ -10,7 +10,7 @@
 | MT-006 | Test monitoring latency and multitrack synchronization. | High | Not tested |
 | MT-007 | Verify USB audio interface behavior and document iOS limitations. | Medium | In progress — MOOER visible only with powered Lightning adapter; external input signal path unresolved |
 | MT-008 | Separate Video Studio from the DAW safely on an isolated branch. | High | Draft PR #70 open; main unchanged |
-| MT-009 | Review extraction diff and run CI plus DAW regression checks before merge. | High | Pending |
+| MT-009 | Review extraction diff and run CI plus DAW regression checks before merge. | High | GitHub Actions passed on PR head; manual device regression still pending |
 | MT-010 | Validate DAW on iPhone Safari after extraction: boot, record, playback, save/restore, PWA cache. | High | Blocked until MT-009 merge/review |
 | MT-011 | Verify standalone MUSICtools Video baseline and document its independent scope. | Medium | Pending |
 | MT-012 | Define AI video/animation generation workflow and provider-neutral architecture. | Medium | Roadmap drafted; draft PR #1 open in Video repository |
