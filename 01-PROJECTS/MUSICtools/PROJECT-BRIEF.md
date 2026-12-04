@@ -18,8 +18,8 @@ The two products may exchange audio mixes, stems, project references and media a
 ## Separation work — current status
 - The standalone Video repository already contains its own js/video-studio.js and css/video-studio.css.
 - Those files have the same Git blob identifiers as the corresponding files in the DAW baseline, confirming the code was copied into the independent repository.
-- A draft extraction branch and PR #70 remove the DAW's Video stylesheet reference, Video navigation shortcut, service-worker precache entries, and the two extracted Video files.
-- PR #70 is not merged. The DAW main branch remains unchanged until review and merge.
+- PR #70 was merged into DAW main on 2026-12-04. The DAW main branch now excludes the Video stylesheet, script, navigation shortcut and service-worker precache entries.
+- The source-level extraction is merged. Automated CI passed on merge commit 028551e; a subsequent README-only commit is undergoing CI. Physical-device regression remains outstanding.
 - No audio engine, recorder, transport, storage or mixer implementation files are changed by the extraction proposal.
 
 ## DAW README/source baseline
@@ -44,7 +44,7 @@ The Video repository is the home for:
 - Export and media finishing.
 - Proposed future AI video and original animation generation from user-approved prompts and storyboards.
 
-The AI generation roadmap is documented separately and is not implemented yet.
+The AI generation roadmap is merged into the Video repository main branch and is not implemented yet.
 
 ## Non-negotiable working constraints
 - Preserve the existing DAW audio engine and working workflows.
