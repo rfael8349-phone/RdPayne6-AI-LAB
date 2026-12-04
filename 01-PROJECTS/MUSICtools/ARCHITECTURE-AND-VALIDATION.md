@@ -8,8 +8,8 @@ The products may share documented interchange formats for audio mixes, stems, pr
 ## Separation evidence and status
 - The standalone Video repository contains its own Video Studio JavaScript and CSS.
 - Those files have matching Git blob SHAs to the original files in the DAW baseline.
-- Draft PR #70 removes the DAW CSS import, external Video navigation item, service-worker precache entries, and extracted Video files.
-- The PR is not merged; DAW main remains unchanged.
+- PR #70 is merged into DAW main. The CSS import, external Video navigation item, service-worker precache entries, and extracted Video files are removed from main.
+- The merge commit passed GitHub Actions. A later README-only update has a new CI run in progress. Manual iPhone/Android regression remains pending.
 - The extraction does not modify the audio engine, recorder, transport, storage, mixer or music workspaces.
 
 ## DAW foundation
@@ -25,7 +25,7 @@ Documented features include transport, playlist, recording count-in, microphone 
 ## Video application (separate repository)
 The independent Video repository currently contains the camera/recording workflow, backing-track import, media capture and a synchronized timeline/editor UI. Browser capabilities determine available cameras, audio inputs, recording containers and export formats.
 
-A proposed AI video roadmap defines prompt preparation, storyboards, provider adapters, generation jobs, asset provenance and timeline handoff. This is a plan only; no provider integration or AI generation capability is claimed as implemented.
+The AI video roadmap is merged into the Video repository main branch. It defines prompt preparation, storyboards, provider adapters, generation jobs, asset provenance and timeline handoff. This is a plan only; no provider integration or AI generation capability is claimed as implemented.
 
 ## Validation matrix — MUSICtools DAW
 | Area | Target | Required evidence | Status |
