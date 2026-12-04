@@ -1,38 +1,59 @@
 # MUSICtools — Architecture and Validation Notes
 
-## Evidence boundary
-This document is based on the repository README on main as inspected 2026-12-04. It is not a source-code audit. Verify architecture by inspecting the actual files before implementation.
+## Product boundary
+MUSICtools DAW is the music-production application. MUSICtools Video is a separate audiovisual application in its own repository. The DAW must not contain a camera workspace, video timeline, video editor or video export pipeline.
 
-## README-described foundation
+The products may share documented interchange formats for audio mixes, stems, project metadata and media assets. Shared formats are not a reason to duplicate editing tools.
+
+## Separation evidence and status
+- The standalone Video repository contains its own Video Studio JavaScript and CSS.
+- Those files have matching Git blob SHAs to the original files in the DAW baseline.
+- Draft PR #70 removes the DAW CSS import, external Video navigation item, service-worker precache entries, and extracted Video files.
+- The PR is not merged; DAW main remains unchanged.
+- The extraction does not modify the audio engine, recorder, transport, storage, mixer or music workspaces.
+
+## DAW foundation
 - Conventional css/, js/, and assets/ paths.
 - js/storage.js uses localStorage for project metadata and IndexedDB for recorded audio blobs.
 - Audio clips are decoded into Web Audio buffers when restoring a project.
 - PWA manifest is present.
 - Browser use requires HTTPS or localhost for microphone access.
 
-## Audio and recording
-Documented features include transport, playlist, recording count-in, microphone capture, input gain, mixer volume/pan/master output, sample import and placement, per-track identity/style metadata, live voice routing, and per-track processing.
+## DAW audio and recording
+Documented features include transport, playlist, recording count-in, microphone capture, input gain, mixer volume/pan/master output, sample import and placement, per-track identity/style metadata, live voice routing and per-track processing.
 
-## Instruments and rhythm
-README describes performance pad banks, sampled instrument voices, sequencer pattern export to MIDI clips, drum kit profiles, and regional groove options. Sample coverage and multisampling are not uniform across every instrument and pitch/velocity.
+## Video application (separate repository)
+The independent Video repository currently contains the camera/recording workflow, backing-track import, media capture and a synchronized timeline/editor UI. Browser capabilities determine available cameras, audio inputs, recording containers and export formats.
 
-## Video
-README describes a Video Studio implementation inside the DAW workspace that combines camera capture with a Web Audio mix and supports browser-dependent recording formats. This is not equivalent to verified native iOS capture or guaranteed USB interface routing.
+A proposed AI video roadmap defines prompt preparation, storyboards, provider adapters, generation jobs, asset provenance and timeline handoff. This is a plan only; no provider integration or AI generation capability is claimed as implemented.
 
-## Validation matrix
+## Validation matrix — MUSICtools DAW
 | Area | Target | Required evidence | Status |
 |---|---|---|---|
-| App boot | iPhone Safari | Successful load and console/runtime observations | Not tested in this dossier |
-| App boot | Android Chrome | Successful load and console/runtime observations | Not tested in this dossier |
-| Microphone | iPhone Safari | Permission, input meter, recorded clip playback | Not tested |
+| App boot | iPhone Safari | Successful load and console/runtime observations | Not tested after extraction |
+| App boot | Android Chrome | Successful load and console/runtime observations | Not tested after extraction |
+| Microphone | iPhone Safari | Permission, input meter, recorded clip playback | Built-in mic meter responds; recording/persistence still pending |
 | Microphone | Android Chrome | Permission, input meter, recorded clip playback | Not tested |
 | Audio latency | Both | Measured monitoring latency and documented setup | Not tested |
 | Multitrack sync | Both | Repeatable playback/recording synchronization test | Not tested |
 | Persistence | Both | Save, reload, restore and play recorded clips | Not tested |
-| USB audio | iPhone | Device enumeration and recorded input verification | Not tested |
-| Camera/video | iPhone | Front/rear camera, audio mix, long-take stability | Not tested |
-| Export | Supported browsers | Actual output container/codec and playback check | Not tested |
-| Responsive UI | Portrait/landscape | Safe-area, touch and layout observations | Not tested |
+| USB audio | iPhone | Device enumeration and recorded input verification | MOOER enumerates with powered adapter; signal path not working |
+| Responsive UI | Portrait/landscape | Safe-area, touch and layout observations | Not tested systematically |
 
-## First recommended audit
-Inspect the current default branch, package/build setup, entry points, audio engine, storage module, recording flow, mixer routing, and tests. Map README claims to concrete source files and identify the smallest high-value pilot task.
+## Validation matrix — MUSICtools Video
+| Area | Target | Required evidence | Status |
+|---|---|---|---|
+| App boot | iPhone Safari | Successful load and camera preview | Not tested in this dossier |
+| Camera | iPhone | Front/rear camera and supported settings | Not tested |
+| Audio mix | iPhone | Backing track plus selected input captured in output | Not tested |
+| Multi-take | Supported browsers | Repeatable synchronization and drift check | Not tested |
+| Timeline | Supported browsers | Import, trim, reorder, mute and playback | Not tested |
+| Export | Supported browsers | Actual output container/codec and playback check | Not tested |
+| AI generation | Provider integration | Consent, prompt, job, cost, asset import and failure handling | Proposed; no provider selected |
+
+## First recommended validation sequence
+1. Review and merge PR #70 only after diff and CI review.
+2. Run DAW smoke tests on iPhone Safari and Android Chrome.
+3. Validate external USB audio independently from MIDI support.
+4. Validate the standalone Video app separately.
+5. Research AI generation providers before selecting or integrating one.
