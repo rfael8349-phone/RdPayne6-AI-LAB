@@ -1,44 +1,59 @@
 # MUSICtools — Project Brief
 
 ## Identity
-- Project: MUSICtools DAW
-- Canonical repository: https://github.com/rfael8349-phone/MUSICTOOLS-DAW-2
-- Branch inspected for this baseline: main
-- Source inspected: README.md
-- README blob SHA at inspection: 05e69c8fdec5e59aa40d3fbff0a275f46419f950
+- Project family: MUSICtools
+- Music product: MUSICtools DAW
+- Canonical DAW repository: https://github.com/rfael8349-phone/MUSICTOOLS-DAW-2
+- Independent audiovisual product: MUSICtools Video
+- Canonical Video repository: https://github.com/rfael8349-phone/MUSICtools-Video
 - Inspection date: 2026-12-04
 
 ## Product direction
-A mobile-first web DAW intended to work across phones and larger devices, with a professional music-production workflow. The wider product direction includes recording, mixing, instruments, creative tools, and future video capabilities. The standalone MUSICtools Video project is tracked separately.
+MUSICtools DAW is the dedicated music-production environment: recording, arranging, virtual instruments, samples, drums, mixing, hardware connectivity and music learning tools.
 
-## README-documented capabilities
-The inspected README documents:
+MUSICtools Video is a separate audiovisual application: camera capture, backing tracks, multi-take recording, synchronization, video timelines, editing and export. It must not be embedded as a second editor inside the DAW.
+
+The two products may exchange audio mixes, stems, project references and media assets through documented interchange formats. Integration must not duplicate either product's main editing environment.
+
+## Separation work — current status
+- The standalone Video repository already contains its own js/video-studio.js and css/video-studio.css.
+- Those files have the same Git blob identifiers as the corresponding files in the DAW baseline, confirming the code was copied into the independent repository.
+- A draft extraction branch and PR #70 remove the DAW's Video stylesheet reference, Video navigation shortcut, service-worker precache entries, and the two extracted Video files.
+- PR #70 is not merged. The DAW main branch remains unchanged until review and merge.
+- No audio engine, recorder, transport, storage or mixer implementation files are changed by the extraction proposal.
+
+## DAW README/source baseline
+The inspected DAW main branch documents:
 - Playlist and transport.
-- Microphone recording with count-in.
-- Mixer track volume and pan, recording input gain, and master output level.
-- Audio sample import, preview, and placement.
+- Microphone recording and count-in.
+- Mixer track controls and master output.
+- Audio sample import and placement.
 - Instrument and genre/style metadata.
-- Performance pads and sequencer MIDI clip export.
-- Live voice routing and per-track processing including EQ, compressor, and effects.
-- A recording studio workspace.
-- Drum-kit profiles and regional groove selections.
-- A first synchronized Video Studio implementation in the DAW branch.
+- Performance pads, sequencer and MIDI clip export.
+- Recording workspace, drum-kit profiles and regional grooves.
 - Workspace density and track-header sizing controls.
 
-These are README claims, not independently verified runtime results.
+These are README/source claims, not independently verified runtime results.
 
-## Explicitly documented limitations / validation needs
-- MIDI piano roll, programmable drum machine, effects, video capture, and export workflows are described as subsequent development stages in the README's current-scope section; later sections document some subsequent additions, so reconcile the exact current implementation by inspecting source and branch history before planning.
-- Physical-device verification is still required on iOS Safari and Android Chrome.
-- Microphone permissions, monitoring latency, multitrack synchronization, IndexedDB restoration, external sample hosting, offline cache, camera permissions, USB audio input visibility, MediaRecorder format support, and long-take stability require testing.
-- iOS may not expose every USB audio interface; native AVFoundation/Core Audio may be needed for guaranteed USB routing and MP4 export.
+## Video product direction
+The Video repository is the home for:
+- Camera and media capture.
+- Backing-track recording workflows.
+- Multi-take and multi-angle synchronization.
+- Independent audio/video editing and timeline assembly.
+- Export and media finishing.
+- Proposed future AI video and original animation generation from user-approved prompts and storyboards.
+
+The AI generation roadmap is documented separately and is not implemented yet.
 
 ## Non-negotiable working constraints
-- Preserve the existing audio engine and working workflows.
-- Do not redesign or rewrite broad areas without an approved task.
-- Separate DAW and standalone Video app concerns.
-- Treat iPhone Safari behavior as a first-class validation target.
-- Keep portrait and landscape usability in scope when touching UI.
+- Preserve the existing DAW audio engine and working workflows.
+- Keep music production and video editing as separate products.
+- Do not duplicate a complete editor in the other application.
+- Exchange files and project assets through stable, documented interfaces.
+- Treat iPhone Safari as a first-class validation target.
+- Keep portrait/landscape and safe-area behavior in scope.
+- Clearly distinguish Proposed, Implemented, and Verified states.
 
-## Baseline status
-Planned / baseline documentation captured. No code change or device test is claimed by this dossier.
+## Validation status
+The baseline audit is documented. iPhone testing is underway: the built-in microphone meter responds; the MOOER Prime M1 appears as an input when the Lightning adapter is externally powered, but its signal does not move the MUSICtools input meter. External USB audio capture remains unresolved.
