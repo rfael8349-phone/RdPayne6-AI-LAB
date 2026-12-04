@@ -9,9 +9,9 @@
 | MT-005 | Validate Android Chrome recording and persistence workflow. | Medium | Not tested |
 | MT-006 | Test monitoring latency and multitrack synchronization. | High | Not tested |
 | MT-007 | Verify USB audio interface behavior and document iOS limitations. | Medium | In progress — MOOER visible only with powered Lightning adapter; external input signal path unresolved |
-| MT-008 | Separate Video Studio from the DAW safely on an isolated branch. | High | Draft PR #70 open; main unchanged |
-| MT-009 | Review extraction diff and run CI plus DAW regression checks before merge. | High | GitHub Actions passed on PR head; manual device regression still pending |
-| MT-010 | Validate DAW on iPhone Safari after extraction: boot, record, playback, save/restore, PWA cache. | High | Blocked until MT-009 merge/review |
+| MT-008 | Separate Video Studio from the DAW safely on an isolated branch. | High | Complete — PR #70 merged into DAW main (2026-12-04) |
+| MT-009 | Review extraction diff and run CI plus DAW regression checks before merge. | High | Merge CI passed on commit 028551e; post-merge README CI running; manual device regression pending |
+| MT-010 | Validate DAW on iPhone Safari after extraction: boot, record, playback, save/restore, PWA cache. | High | Ready for user test on deployed main; not yet verified |
 | MT-011 | Verify standalone MUSICtools Video baseline and document its independent scope. | Medium | Pending |
 | MT-012 | Define AI video/animation generation workflow and provider-neutral architecture. | Medium | Roadmap drafted; draft PR #1 open in Video repository |
 
@@ -22,7 +22,7 @@
 - Standalone Video repository: https://github.com/rfael8349-phone/MUSICtools-Video
 - Video AI roadmap draft pull request: [#1](https://github.com/rfael8349-phone/MUSICtools-Video/pull/1)
 
-The extraction changes are isolated on a feature branch. Neither pull request has been merged. Do not describe the DAW main branch as already extracted until PR #70 is merged and regression checks pass.
+PR #70 has been merged into DAW main. The source-level removal is confirmed; manual iPhone/Android regression remains pending. The AI video roadmap PR #1 has also been merged into MUSICtools Video main. AI generation remains planned, not implemented.
 
 ## First audit result
 
