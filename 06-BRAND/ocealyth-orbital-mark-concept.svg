@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">OCEALYTH orbital star concept</title>
+  <desc id="desc">A central four-point star surrounded by a tilted orbital ring and two satellite stars.</desc>
+  <defs>
+    <linearGradient id="space" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123B70"/>
+      <stop offset="1" stop-color="#07152D"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E5EBF5"/>
+      <stop offset=".48" stop-color="#A9C9EF"/>
+      <stop offset="1" stop-color="#267BDF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#space)"/>
+  <g fill="none" stroke="url(#metal)" stroke-width="8">
+    <ellipse cx="256" cy="256" rx="174" ry="92" transform="rotate(-32 256 256)"/>
+  </g>
+  <path d="M256 132 L276 229 L373 256 L276 283 L256 380 L236 283 L139 256 L236 229 Z" fill="url(#metal)"/>
+  <circle cx="106" cy="339" r="13" fill="#E5EBF5"/>
+  <circle cx="398" cy="173" r="10" fill="#267BDF" stroke="#E5EBF5" stroke-width="4"/>
+  <circle cx="256" cy="256" r="12" fill="#07152D"/>
+</svg>
